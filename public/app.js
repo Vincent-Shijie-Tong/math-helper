@@ -1,4 +1,5 @@
 import { tasks, readChecks, writeChecks } from './storage.js';
+import { privacyMessage } from './privacy.mjs';
 const byId = id => document.getElementById(id);
 const gradePicker = byId('grade');
 for (let grade = 1; grade <= 18; grade++) {
@@ -18,6 +19,14 @@ let current = 'study';
 let photo = null;
 let busy = false;
 let readingPhoto = false;
+function updateSubmit() {
+  const warning = privacyMessage(byId('question').value);
+  byId('privacy-warning').textContent = warning;
+  byId('send').disabled = Boolean(warning || busy || readingPhoto || (photo && !byId('review').checked));
+}
+byId('question').oninput = updateSubmit;
+byId('review').onchange = updateSubmit;
+window.addEventListener('pageshow', updateSubmit);
 function show(text) {
   byId('response').hidden = false;
   byId('concept-model').replaceChildren();
@@ -159,6 +168,7 @@ function removePhoto() {
   byId('review').checked = false;
   byId('preview').removeAttribute('src');
   byId('attachment').hidden = true;
+  updateSubmit();
 }
 function choose(mode) {
   current = mode;
@@ -186,6 +196,7 @@ for (const [mode, [glyph, title]] of Object.entries(activities)) {
 choose('study');
 byId('example').onclick = () => {
   byId('question').value = activities[current][3];
+  updateSubmit();
   byId('question').focus();
 };
 byId('privacy-link').onclick = () => { byId('privacy').open = true; };
@@ -215,12 +226,14 @@ byId('file').onchange = async () => {
   } catch { show('Choose a readable JPG, PNG or WebP photo under 12 MB.'); }
   finally {
     readingPhoto = false;
-    byId('send').disabled = byId('file').disabled = false;
+    byId('file').disabled = false;
+    updateSubmit();
   }
 };
 byId('ask-form').onsubmit = async event => {
   event.preventDefault();
-  if (busy || readingPhoto) return;
+  updateSubmit();
+  if (byId('send').disabled) return;
   const question = byId('question').value.trim();
   if (!question && !photo) return show('Type a math question or add a photo.');
   if (photo && !byId('review').checked) return show('Check the photo for private details first.');
@@ -248,6 +261,7 @@ byId('ask-form').onsubmit = async event => {
   finally {
     busy = false;
     controls.forEach(el => { el.disabled = false; });
+    updateSubmit();
   }
 };
 const checked = readChecks();

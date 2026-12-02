@@ -1,9 +1,8 @@
 import { DisplayError } from '../server/key.mjs';
 import { askAI, modes } from '../server/ask-ai.mjs';
+import { privacyMessage } from '../public/privacy.mjs';
 
 function safetyReply(question) {
-  if (/\b(my (?:password|address|student id|full name) is|[\w.+-]+@[\w.-]+\.[a-z]{2,})/i.test(question))
-    return 'Please remove private details and send just the math question.';
   if (/\b(?:hurt|kill|attack) (?:myself|me)\b/i.test(question))
     return 'If someone might be hurt, get a trusted adult immediately. They can help keep everyone safe.';
   if (/\b(?:being bullied|bullying me)\b/i.test(question))
@@ -50,6 +49,8 @@ async function handleQuestion(request) {
     if (photo !== null && (typeof photo !== 'string' || !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(photo)))
       return reply('Choose a clear photo of the problem.', 400);
     if (!question.trim() && !photo) return reply('Type a math question or add a photo.', 400);
+    const warning = privacyMessage(question);
+    if (warning) return reply(warning, 400);
     const answer = safetyReply(question) || await askAI(mode, question.trim(), photo, grade);
     if (typeof answer === 'string') return reply(answer);
     if (answer.kind === 'practice_set') {

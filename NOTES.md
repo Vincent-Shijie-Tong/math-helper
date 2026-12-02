@@ -56,6 +56,8 @@ Choose **Summarize a topic**, then type a math topic, paste class notes, or atta
 
 The summary activity accepts a single subject such as **Fractions** or **Algebra** and supplies its own example.
 
+The question box checks typed or pasted text locally for common personal details. When it finds one, it names the type of detail and disables the submit button until it is removed. The server checks text again before contacting the tutor. Photos still require the student's privacy review.
+
 ## Next
 
 Rehearse the short demo. Start with the fraction quiz example, check an incorrect multiplication answer, then tick a study goal and reload. Ask your teacher to check the explanations before your competition video.

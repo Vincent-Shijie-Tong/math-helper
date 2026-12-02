@@ -18,7 +18,8 @@
 <h2>What do you need?</h2><nav id="modes" aria-label="Choose tutoring activity"></nav>
 <div class="workspace"><section class="panel tutoring"><form id="ask-form">
 <h2 id="activity">Study tips</h2><label for="question" id="label">What’s on your math test?</label>
-<textarea id="question" maxlength="4000" rows="4"></textarea>
+<textarea id="question" maxlength="4000" rows="4" aria-describedby="privacy-warning"></textarea>
+<span id="privacy-warning" role="status"></span>
 <button type="button" class="example" id="example"></button>
 <div class="actions"><label class="attach" for="file">＋ Add a photo</label><input type="file" id="file" accept="image/png,image/jpeg,image/webp">
 <button type="submit" class="submit" id="send">Get study tips</button></div>

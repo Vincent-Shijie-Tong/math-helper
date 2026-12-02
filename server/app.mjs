@@ -6,6 +6,7 @@ const address = new URL('http://127.0.0.1:3000');
 const assets = new Map(Object.entries({
   '/': ['index.html', 'text/html'],
   '/app.js': ['app.js', 'text/javascript'],
+  '/privacy.mjs': ['privacy.mjs', 'text/javascript'],
   '/storage.js': ['storage.js', 'text/javascript'],
   '/style.css': ['style.css', 'text/css'],
 }).map(([path, [name, type]]) => [path, {

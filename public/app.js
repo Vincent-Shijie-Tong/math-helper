@@ -12,6 +12,7 @@ const activities = {
   concept: ['?', 'Explain a concept', 'Which math idea feels confusing?', 'Why is 1/8 smaller than 1/4 when 8 is bigger than 4?', 'Explain this idea'],
   practice: ['✐', 'Practice questions', 'Which math topic is on your test?', 'My test is about finding the perimeter of rectangles.', 'Make practice questions'],
   examples: ['≈', 'Worked examples', 'Which problem would you like examples for?', 'How do I find the perimeter of a rectangle that is 8 cm long and 3 cm wide?', 'Show 3 worked examples'],
+  summary: ['≋', 'Summarize a topic', 'Which math topic or class notes should we summarize?', 'Today we learned about equivalent fractions, like 1/2 and 2/4.', 'Summarize this topic'],
 };
 let current = 'study';
 let photo = null;

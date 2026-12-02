@@ -3,6 +3,12 @@ import { DisplayError, discardKey, getKey } from './key.mjs';
 const homeworkOnly = 'I can only help with homework.';
 
 export const modes = {
+  summary: `Write a short recap of the math topic at the selected grade level. A topic name alone is enough.
+When class notes or a photo are supplied, focus on the math actually shown. Gently correct inaccurate
+math and avoid inventing details about the class. If no topic can be identified, use message to ask
+for a topic or clearer notes. Follow the shared safety and off-topic rules. For a summary aim for
+50–100 words total: a one-sentence main idea, two useful points, and a small example showing why
+the rule works. Use an example from the notes when possible. Skip lesson tables and extra exercises.`,
   examples: `Teach the method for the specific math problem in the student's text or photo.
 If essential information is missing or unreadable, use message to ask for it. If the student
 names a clear type of problem without giving one, use that type for the examples.
@@ -199,6 +205,10 @@ export async function askAI(mode, question, photo, grade = null) {
       if (result.kind === 'unsafe_request') return homeworkOnly;
       if (result.kind === 'off_topic') return 'I can help with math. Send a math problem or tell me which math topic you want to practice.';
       if (result.kind === 'message') return result.message;
+      if (result.kind === 'topic_summary') {
+        return [result.mainIdea, 'Remember\n' + result.points.map(point => '• ' + point).join('\n'),
+          'Example\n' + result.example].join('\n\n');
+      }
       if (result.kind === 'worked_example') {
         const sections = result.examples.map((example, index) => {
           const steps = example.steps.map((step, i) => (i + 1) + '. ' + step.replace(/^\s*\d+[.)]\s+/, ''));
@@ -281,6 +291,9 @@ function replyFormat(name, fields) {
   };
 }
 const lessonFormat = replyFormat('lesson', {explanation: string, ...tableFields});
+const summaryFormat = replyFormat('topic_summary', {
+  mainIdea: string, points: {...list(string), minItems: 2, maxItems: 2}, example: string,
+});
 const exampleFormat = replyFormat('worked_example', {
   examples: {...list(record({problem: string, steps: {...list(string), minItems: 2}})), minItems: 3, maxItems: 3},
   heading: {type: 'string', enum: ['Your problem', 'Try one']}, followUp: string, ...tableFields,
@@ -317,4 +330,4 @@ const practiceFormat = replyFormat('practice_set', {
   formula: {type: 'string', minLength: 1}, howToUse: {type: 'string', minLength: 1},
   questions: {...list(record({question: string, answer: string, reasoning: string})), minItems: 3, maxItems: 3},
 });
-const formats = {study: studyFormat, check: checkFormat, homework: lessonFormat, steps: lessonFormat, concept: conceptFormat, practice: practiceFormat, examples: exampleFormat};
+const formats = {study: studyFormat, check: checkFormat, homework: lessonFormat, steps: lessonFormat, concept: conceptFormat, practice: practiceFormat, examples: exampleFormat, summary: summaryFormat};

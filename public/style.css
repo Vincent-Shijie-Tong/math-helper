@@ -575,3 +575,4 @@ button:hover:enabled,.attach:hover {
 .model-flow { display: grid; gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
 .model-flow li { position: relative; padding: .55rem .8rem; background: #edf5e9; border: 1px solid #afc5b5; border-radius: 6px; }
 .model-flow li + li::before { content: '↓'; position: absolute; left: 1rem; top: -1.4rem; }
+.mode[data-mode=summary] { --chip:#d7e6ef; }

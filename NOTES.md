@@ -52,6 +52,8 @@ Choose **Practice questions**, select your grade and enter a math test topic or 
 
 Choose **Worked examples** and enter a specific math problem or attach a worksheet photo. **Show 3 worked examples** solves three similar problems with different numbers, then shows how the same method applies to yours. Ask to try your own problem yourself if you want just its setup.
 
+Choose **Summarize a topic**, then type a math topic, paste class notes, or attach a readable photo with private details removed. **Summarize this topic** gives a short recap at the selected grade level, with two points to remember and one example.
+
 ## Next
 
 Rehearse the short demo. Start with the fraction quiz example, check an incorrect multiplication answer, then tick a study goal and reload. Ask your teacher to check the explanations before your competition video.
@@ -61,7 +63,6 @@ After each save point, push it to GitHub.
 ## Maybe Later
 
 - The user can get help understanding difficult science concepts.
-- The user can ask the AI to summarize a topic from class.
 - The user can report bullying by telling the AI, which encourages talking to an adult.
 - The user can receive a reminder to avoid sharing personal information.
 - The user can ask the AI to clarify instructions for a project or assignment.

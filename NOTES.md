@@ -54,6 +54,8 @@ Choose **Worked examples** and enter a specific math problem or attach a workshe
 
 Choose **Summarize a topic**, then type a math topic, paste class notes, or attach a readable photo with private details removed. **Summarize this topic** gives a short recap at the selected grade level, with two points to remember and one example.
 
+The summary activity accepts a single subject such as **Fractions** or **Algebra** and supplies its own example.
+
 ## Next
 
 Rehearse the short demo. Start with the fraction quiz example, check an incorrect multiplication answer, then tick a study goal and reload. Ask your teacher to check the explanations before your competition video.

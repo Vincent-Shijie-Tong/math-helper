@@ -50,7 +50,7 @@ When an answer or a shown step needs a correction, feedback opens with the step 
 
 Choose **Practice questions**, select your grade and enter a math test topic or use the rectangle perimeter example. Each set starts with two topic tips and a formula or rule with an explanation of how to use it. Try the three problems, then open each worked answer to check your steps.
 
-Choose **Worked examples** and enter a specific math problem or attach a worksheet photo. **Show a worked example** solves a similar problem with different numbers, then shows how the same method applies to yours. Ask to try your own problem yourself if you want just its setup.
+Choose **Worked examples** and enter a specific math problem or attach a worksheet photo. **Show 3 worked examples** solves three similar problems with different numbers, then shows how the same method applies to yours. Ask to try your own problem yourself if you want just its setup.
 
 ## Next
 

@@ -11,7 +11,7 @@ const activities = {
   check: ['✓', 'Check my work', 'What did you try? Share the problem and your answer or steps. You can ask where a step went off track.', 'I tried 3 × 4. I added 3 + 4 and got 7. Can you explain the step I should change?', 'Check my answer'],
   concept: ['?', 'Explain a concept', 'Which math idea feels confusing?', 'Why is 1/8 smaller than 1/4 when 8 is bigger than 4?', 'Explain this idea'],
   practice: ['✐', 'Practice questions', 'Which math topic is on your test?', 'My test is about finding the perimeter of rectangles.', 'Make practice questions'],
-  examples: ['≈', 'Worked examples', 'Which problem would you like an example for?', 'How do I find the perimeter of a rectangle that is 8 cm long and 3 cm wide?', 'Show a worked example'],
+  examples: ['≈', 'Worked examples', 'Which problem would you like examples for?', 'How do I find the perimeter of a rectangle that is 8 cm long and 3 cm wide?', 'Show 3 worked examples'],
 };
 let current = 'study';
 let photo = null;

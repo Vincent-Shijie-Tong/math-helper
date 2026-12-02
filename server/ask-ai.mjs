@@ -5,10 +5,12 @@ const homeworkOnly = 'I can only help with homework.';
 export const modes = {
   examples: `Teach the method for the specific math problem in the student's text or photo.
 If essential information is missing or unreadable, use message to ask for it. If the student
-names a clear type of problem without giving one, choose a representative example of that type.
-In exampleProblem invent a NEW problem that uses the same method with different values. For instance,
-if the student's rectangle is 8 by 3, the example could use 6 by 2. In exampleSteps fully solve
-only that new problem, explaining why each step works and checking the answer. The page numbers them.
+names a clear type of problem without giving one, use that type for the examples.
+Give three distinct worked examples using the same method. Choose different values for each
+and keep the student's original problem for the follow-up. Start with a simple case, then vary
+the numbers or setting so the student can see how the method carries over. For each example,
+state the problem and fully solve it in short steps, explaining why the method works and checking
+the result. The page numbers the examples and their steps.
 Then use followUp to apply the method to the original problem with the student's exact numbers,
 answer, units and check. A problem quoted after "like" counts as their original: apply the steps
 directly to it. Use the heading "Your problem". If they explicitly want to finish the
@@ -198,8 +200,11 @@ export async function askAI(mode, question, photo, grade = null) {
       if (result.kind === 'off_topic') return 'I can help with math. Send a math problem or tell me which math topic you want to practice.';
       if (result.kind === 'message') return result.message;
       if (result.kind === 'worked_example') {
-        const steps = result.exampleSteps.map((step, i) => (i + 1) + '. ' + step.replace(/^\s*\d+[.)]\s+/, ''));
-        const explanation = ['Worked example', result.exampleProblem, steps.join('\n'), result.heading, result.followUp].join('\n\n');
+        const sections = result.examples.map((example, index) => {
+          const steps = example.steps.map((step, i) => (i + 1) + '. ' + step.replace(/^\s*\d+[.)]\s+/, ''));
+          return ['Worked example ' + (index + 1), example.problem, steps.join('\n')].join('\n\n');
+        });
+        const explanation = [...sections, result.heading, result.followUp].join('\n\n');
         return {kind: 'lesson', explanation, table: result.table, takeaway: result.takeaway};
       }
       if (result.kind === 'answer_check') {
@@ -277,7 +282,7 @@ function replyFormat(name, fields) {
 }
 const lessonFormat = replyFormat('lesson', {explanation: string, ...tableFields});
 const exampleFormat = replyFormat('worked_example', {
-  exampleProblem: string, exampleSteps: {...list(string), minItems: 2},
+  examples: {...list(record({problem: string, steps: {...list(string), minItems: 2}})), minItems: 3, maxItems: 3},
   heading: {type: 'string', enum: ['Your problem', 'Try one']}, followUp: string, ...tableFields,
 });
 const sliceCount = {type: 'integer', minimum: 1, maximum: 24};

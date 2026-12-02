@@ -248,6 +248,10 @@ h2 {
   --chip:#ffe7a6;
 }
 
+.mode[data-mode=examples] {
+  --chip:#d7e7c9;
+}
+
 .workspace {
   display:grid;
   grid-template-columns:minmax(0,1.85fr) minmax(240px,1fr);

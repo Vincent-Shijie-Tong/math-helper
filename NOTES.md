@@ -50,6 +50,8 @@ When an answer or a shown step needs a correction, feedback opens with the step 
 
 Choose **Practice questions**, select your grade and enter a math test topic or use the rectangle perimeter example. Each set starts with two topic tips and a formula or rule with an explanation of how to use it. Try the three problems, then open each worked answer to check your steps.
 
+Choose **Worked examples** and enter a specific math problem or attach a worksheet photo. **Show a worked example** solves a similar problem with different numbers, then shows how the same method applies to yours. Ask to try your own problem yourself if you want just its setup.
+
 ## Next
 
 Rehearse the short demo. Start with the fraction quiz example, check an incorrect multiplication answer, then tick a study goal and reload. Ask your teacher to check the explanations before your competition video.
@@ -59,7 +61,6 @@ After each save point, push it to GitHub.
 ## Maybe Later
 
 - The user can get help understanding difficult science concepts.
-- The user can request examples of how to solve specific problems.
 - The user can ask the AI to summarize a topic from class.
 - The user can report bullying by telling the AI, which encourages talking to an adult.
 - The user can receive a reminder to avoid sharing personal information.
